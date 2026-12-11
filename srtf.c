@@ -43,7 +43,7 @@ printf("Nombre: ");
 scanf("%19s", nombre[i]);
 
 printf("Tiempo de llegada:");
-scanf("%d,&llegada[i]);
+scanf("%d",&llegada[i]);
 
 printf("Rafaga:");
 scanf("%d", &rafaga[i]);
@@ -56,7 +56,7 @@ if (i > 0 && llegada[i] < llegada[i - 1]) {
 printf("Ingrese los procesos ordenados por llegada.\n");
 return 1;
 }
-restantes[i] = rafaga[i];
+restante[i] = rafaga[i];
 }
 //srtf
 while (completados < n) {
@@ -65,7 +65,7 @@ proceso = -1;
 //buscar el que tenga menos tiempo
 for (int i = 0; i < n; i++) {
 if (llegada[i] <= tiempo && restante[i] > 0) {
-if (proceso == -1 || restantes[i] < restantes[proceso] || (restantes[i] 00 restantes[proceso] &&  llegada[i] < llegada[proceso])) {
+if (proceso == -1 || restante[i] < restante[proceso] || (restante[i] == restante[proceso] &&  llegada[i] < llegada[proceso])) {
 proceso = i;
   }
 }
@@ -95,7 +95,7 @@ if (restante[proceso] == 0) {
 fin[proceso] = tiempo;
 completados++;
 }
-fi (cantidad >= MAX_TIEMPO) {
+if (cantidad >= MAX_TIEMPO) {
 printf("tiempo maximo de simulacion superado.\n");
 return 1;
 }
@@ -120,7 +120,7 @@ while (inicio < cantidad) {
 int p = gantt[inicio];
 int finSegmento = inicio + 1;
 
-while (finSegmento < cantidad && gantt[finSegmento] == 0) {
+while (finSegmento < cantidad && gantt[finSegmento] == p) {
 finSegmento++;
 }
 if (p == -1) {
